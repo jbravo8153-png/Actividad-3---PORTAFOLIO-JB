@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Portafolio profesional - Jefferson Bravo. Proyectos, habilidades y contacto.">
+  <title>Portafolio — Jefferson Bravo</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧭</text></svg>">
+
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#06b6d4;
+      --muted:#94a3b8;
+      --glass: rgba(255,255,255,0.03);
+      --radius:12px;
+      --max-width:1100px;
+      --ff-sans: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--ff-sans);
+      background:linear-gradient(180deg,var(--bg),#071026 60%);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      line-height:1.45;
+      padding:2rem 1rem;
+      display:flex;justify-content:center;
+    }
+    .wrap{width:100%;max-width:var(--max-width)}
+
+    .skip-link{
+      position:absolute;left:1rem;top:1rem;background:#fff;color:#000;
+      padding:.35rem .6rem;border-radius:6px;z-index:999;
+      transform:translateY(-120%);transition:transform .18s ease}
+    .skip-link:focus{transform:none}
+
+    header{
+      display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.25rem
+    }
+    .brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;color:inherit}
+    .logo{
+      width:56px;height:56px;border-radius:10px;
+      background:linear-gradient(135deg,var(--accent),#7c3aed);
+      display:flex;align-items:center;justify-content:center;
+      font-weight:700;font-size:20px;box-shadow:0 6px 18px rgba(2,6,23,0.6)
+    }
+    nav ul{list-style:none;margin:0;padding:0;display:flex;gap:.5rem}
+    nav a{color:var(--muted);text-decoration:none;padding:.45rem .6rem;border-radius:8px}
+    nav a:hover, nav a:focus{color:var(--accent);outline:none}
+
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:1.25rem;align-items:center;margin-bottom:1.25rem}
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr}
+      nav ul{display:none}
+    }
+
+    .card{background:var(--glass);padding:1.15rem;border-radius:var(--radius);box-shadow:0 8px 30px rgba(2,6,23,0.6);backdrop-filter:blur(6px)}
+    .intro h1{margin:.1rem 0 .25rem 0;font-size:1.6rem}
+    .intro p{margin:0;color:var(--muted)}
+    .skills{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.75rem}
+    .chip{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:.35rem .6rem;border-radius:999px;color:var(--muted);font-size:.9rem}
+
+    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.25rem 0}
+    @media (max-width:1100px){.projects{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:680px){.projects{grid-template-columns:1fr}}
+    .project{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:1rem;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+    .project h3{margin:.2rem 0}
+    .project p{margin:.4rem 0;color:var(--muted)}
+
+    .timeline{display:flex;flex-direction:column;gap:.6rem}
+    .job{display:flex;gap:.8rem;align-items:flex-start}
+    .job .meta{color:var(--muted);font-size:.9rem}
+
+    .contact-grid{display:grid;grid-template-columns:1fr 380px;gap:1rem}
+    @media (max-width:880px){.contact-grid{grid-template-columns:1fr}}
+    label{display:block;font-size:.9rem;margin-bottom:.35rem}
+    input[type=text],input[type=email],textarea{
+      width:100%;padding:.6rem;border-radius:8px;
+      border:1px solid rgba(255,255,255,0.06);
+      background:transparent;color:inherit
+    }
+    textarea{min-height:140px}
+    .btn{display:inline-block;padding:.55rem .85rem;border-radius:10px;background:var(--accent);color:#042026;text-decoration:none;border:none;cursor:pointer;font-weight:600}
+    .muted{color:var(--muted)}
+
+    .btn-cv {
+      display:inline-block;background-color:#007bff;color:white;
+      text-decoration:none;padding:12px 24px;border-radius:8px;
+      font-size:16px;font-weight:bold;transition:all .3s ease;
+      box-shadow:0 4px 8px rgba(0,0,0,0.2)
+    }
+    .btn-cv:hover{background-color:#0056b3;transform:scale(1.05)}
+
+    footer{margin-top:1.25rem;color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+    @media (max-width:520px){
+      .logo{width:48px;height:48px;font-size:18px}
+      .intro h1{font-size:1.25rem}
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Saltar al contenido</a>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#">
+        <div class="logo" aria-hidden="true">JB</div>
+        <div>
+          <div style="font-weight:700">Jefferson Bravo</div>
+          <div class="muted" style="font-size:.85rem">· Diseñador · Estudiante</div>
+        </div>
+      </a>
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#sobre-mi">Sobre mí</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#experiencia">Experiencia</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section id="inicio" class="hero">
+        <div class="card intro">
+          <p class="muted">Hola 👋, soy</p>
+          <h1>Jefferson Agustin Bravo Sanchez — <span class="muted">Estudiante</span></h1>
+          <p class="muted">Me gusta crear pequeños proyectos y también me llama la atención el diseño de redes e infraestructura de internet.</p>
+
+          <div class="skills">
+            <span class="chip">HTML5</span>
+            <span class="chip">CSS3</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">React</span>
+            <span class="chip">Node.js</span>
+            <span class="chip">Bases de datos</span>
+          </div>
+
+          <div style="margin-top:1rem;display:flex;gap:.6rem">
+            <a class="btn" href="#proyectos">Ver proyectos</a>
+            <a class="muted" href="#contacto" style="align-self:center;padding:.5rem .6rem;border-radius:8px;border:1px solid rgba(255,255,255,0.04);text-decoration:none">Contactar</a>
+          </div>
+        </div>
+
+        <aside class="card" style="text-align:center">
+          <h2>Foto y datos</h2>
+          <img src="img/mi-foto.jpeg" alt="Foto de Jefferson Bravo" style="width:100%;border-radius:8px;margin-bottom:.6rem">
+          <div class="muted">Ubicación: Manabí - Pichincha - Ecuador</div>
+          <div class="muted">Email: jbravo8153@utm.edu.ec</div>
+        </aside>
+      </section>
+
+      <section id="sobre-mi" class="card">
+        <h2>Sobre mí</h2>
+        <p class="muted">Soy un estudiante apasionado por aprender nuevas tecnologías y trabajar en equipos multidisciplinarios.</p>
+
+        <h3>Habilidades técnicas</h3>
+        <div class="skills">
+          <span class="chip">Manejo básico de computadoras y sistemas operativos</span>
+          <span class="chip">Ofimática (Word, Excel, PowerPoint)</span>
+          <span class="chip">Diseño gráfico (Canva, Photopea, Photoshop)</span>
+          <span class="chip">Conocimientos básicos de redes e internet</span>
+        </div>
+
+        <h3 style="margin-top:1rem">Educación</h3>
+        <p class="muted">Carrera: Tecnología de la Información — Universidad Técnica de Manabí — Quinto Semestre</p>
+      </section>
+
+      <section id="proyectos">
+        <h2>Proyectos destacados</h2>
+        <div class="projects">
+          <article class="project">
+            <h3>Proyecto Uno</h3>
+            <p class="muted">Creación de una página web sencilla con HTML.</p>
+          </article>
+          <article class="project">
+            <h3>Proyecto Dos</h3>
+            <p class="muted">Creación de un video corto con información tecnológica.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="experiencia" class="card">
+        <h2>Experiencia</h2>
+        <div class="timeline">
+          <div class="job">
+            <div style="width:8px;height:8px;border-radius:50%;background:var(--accent);margin-top:.6rem"></div>
+            <div>
+              <div style="font-weight:700">Área: Monitoreo — Servi-lión</div>
+              <div class="meta">Diciembre 2024 — Presente · Manabí - Pichincha, Ecuador</div>
+              <div class="muted">Responsabilidades: Desarrollo frontend e implementación de componentes accesibles.</div>
+            </div>
+          </div>
+
+          <div class="job">
+            <div style="width:8px;height:8px;border-radius:50%;background:var(--accent);margin-top:.6rem"></div>
+            <div>
+              <div style="font-weight:700">Área: Técnico — Gigamax</div>
+              <div class="meta">Marzo 2019 — Diciembre 2023 · Manabí - Pichincha, Ecuador</div>
+              <div class="muted">Responsabilidades: Backend, APIs y mantenimiento de infraestructura.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contacto" style="margin-top:1rem">
+        <h2>Contacto</h2>
+        <div class="contact-grid">
+          <form id="contactForm" class="card" novalidate>
+            <h3>Envíame un mensaje</h3>
+            <p class="muted">Rellena el formulario y te responderé lo antes posible.</p>
+
+            <label for="name">Nombre</label>
+            <input type="text" id="name" name="name" required placeholder="Tu nombre">
+
+            <label for="email">Correo electrónico</label>
+            <input type="email" id="email" name="email" required placeholder="tu@ejemplo.com">
+
+            <label for="message">Mensaje</label>
+            <textarea id="message" name="message" required placeholder="Escribe tu mensaje..."></textarea>
+
+            <div style="margin-top:.8rem;display:flex;gap:.6rem;align-items:center">
+              <button type="submit" class="btn">Enviar mensaje</button>
+              <div class="muted">O escríbeme a <a href="mailto:jbravo8153@utm.edu.ec" class="muted">jbravo8153@utm.edu.ec</a></div>
+            </div>
+
+            <div id="formResponse" role="status" style="margin-top:.6rem"></div>
+          </form>
+
+          <aside class="card">
+            <h3>Redes</h3>
+            <p class="muted">Conéctate conmigo en redes profesionales:</p>
+            <ul style="list-style:none;padding:0;margin:0;margin-top:.6rem">
+              <li><a class="muted" href="https://www.facebook.com/profile.php?id=100085442987245" target="_blank">Facebook</a></li>
+              <li><span class="muted">Teléfono: 0982283215</span></li>
+            </ul>
+
+            <h3 style="margin-top:1rem">Descargas</h3>
+            <p class="muted">Descarga mi CV en PDF:</p>
+            <a href="docs/cv-jefersson-bravo.pdf" download class="btn-cv">📄 Descargar mi CV</a>
+          </aside>
+        </div>
+      </section>
+
+      <footer>
+        <div>© <span id="year"></span> Jefferson Agustin Bravo Sanchez. Todos los derechos reservados.</div>
+        <div class="muted">Diseño accesible · Responsive · SEO básico</div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const form = document.getElementById('contactForm');
+    const responseBox = document.getElementById('formResponse');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const message = form.message.value.trim();
+      if(!name || !email || !message){
+        responseBox.textContent = 'Por favor completa todos los campos.';
+        responseBox.style.color = '#ffb86b';
+        return;
+      }
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if(!emailRegex.test(email)){
+        responseBox.textContent = 'Por favor ingresa un correo válido.';
+        responseBox.style.color = '#ffb86b';
+        return;
+      }
+      responseBox.textContent = 'Enviando...';
+      responseBox.style.color = 'var(--muted)';
+      setTimeout(() => {
+        responseBox.textContent = '¡Mensaje enviado! Gracias, te responderé pronto.';
+        responseBox.style.color = 'lightgreen';
+        form.reset();
+      }, 900);
+    });
+  </script>
+</body>
+</html>
